@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  postgres-inventory:
+    image: postgres:15
+    container_name: postgres-inventory
+    environment:
+      POSTGRES_DB: inventory_service_db
+      POSTGRES_USER: inventory_service_user
+      POSTGRES_PASSWORD: inventory_service_password
+    ports:
+      - "6434:5432"
+    volumes:
+      - inventory_data:/var/lib/postgresql/data
+
+  inventory-service:
+    build: .
+    container_name: inventory-service
+    depends_on:
+      - postgres-inventory
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-inventory:5432/inventory_service_db
+      SPRING_DATASOURCE_USERNAME: inventory_service_user
+      SPRING_DATASOURCE_PASSWORD: inventory_service_password
+    ports:
+      - "8082:8080"
+    volumes:
+      - ~/.m2:/home/gradle/.m2:ro  # Монтируем локальный .m2 как read-only
+
+volumes:
+  inventory_data:
