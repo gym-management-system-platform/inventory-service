@@ -1,12 +1,11 @@
-package com.inventory.service;
+package com.inventory.service.impl;
+
 
 import com.inventory.entity.OutboxEventEntity;
 import com.inventory.enums.OutboxEventType;
-import com.inventory.event.InventoryReserveFailedEvent;
-import com.inventory.event.InventoryReservedEvent;
-import com.inventory.property.KafkaProperties;
+import com.inventory.outbox.OutboxEventPayloadMapper;
+import com.inventory.config.property.KafkaProperties;
 import com.inventory.repository.OutboxRepository;
-import com.inventory.serialize.EventSerializer;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.core.KafkaTemplate;
@@ -15,6 +14,7 @@ import org.springframework.stereotype.Component;
 import reactor.core.publisher.Mono;
 
 import java.time.Instant;
+
 
 /**
  * Публикует события из inventory outbox в Kafka (inventory-events).
@@ -26,7 +26,7 @@ public class InventoryOutboxProcessor {
 
     private final OutboxRepository repo;
     private final KafkaTemplate<String, Object> kafkaTemplate;
-    private final EventSerializer serializer;
+    private final OutboxEventPayloadMapper outboxEventPayloadMapper;
     private final KafkaProperties kafkaProperties;
 
     @Scheduled(fixedDelayString = "${app.outbox.poll-interval-ms}")
@@ -38,7 +38,7 @@ public class InventoryOutboxProcessor {
 
     private Mono<Void> publishEvent(OutboxEventEntity event) {
         try {
-            Object payload = deserialize(event);
+            Object payload = outboxEventPayloadMapper.toKafkaPayload(event);
             String topic = resolveTopic(event.getEventType());
 
             return Mono.fromFuture(kafkaTemplate.send(topic, payload).toCompletableFuture())
@@ -49,26 +49,11 @@ public class InventoryOutboxProcessor {
         }
     }
 
-    private Object deserialize(OutboxEventEntity event) {
-        OutboxEventType type = event.getEventType();
-        if (OutboxEventType.INVENTORY_RESERVED.equals(type)) {
-            return serializer.fromJson(event.getPayload(), InventoryReservedEvent.class);
-        }
-        if (OutboxEventType.INVENTORY_RESERVE_FAILED.equals(type)) {
-            return serializer.fromJson(event.getPayload(), InventoryReserveFailedEvent.class);
-        }
-        if (OutboxEventType.INVENTORY_RELEASED.equals(type)) {
-            return serializer.fromJson(event.getPayload(), com.inventory.event.InventoryReleasedEvent.class);
-        }
-        throw new IllegalArgumentException("Unknown event type: " + type);
-    }
-
     private String resolveTopic(OutboxEventType eventType) {
         String eventKey;
         if (eventType == OutboxEventType.INVENTORY_RELEASED) {
             eventKey = "inventory-released";
         } else {
-            // INVENTORY_RESERVED и INVENTORY_RESERVE_FAILED идут в общий поток событий инвентаря
             eventKey = "inventory-events";
         }
 
