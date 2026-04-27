@@ -1,7 +1,7 @@
 databaseChangeLog:
   - changeSet:
       id: 003-11022026-v1-create-inventory-reservation-table
-      author: inventory-service
+      author: GrigoryevAO
       changes:
         - createTable:
             tableName: inventory_reservation
@@ -9,12 +9,13 @@ databaseChangeLog:
               - column:
                   name: id
                   type: UUID
+                  defaultValueComputed: gen_random_uuid()
                   constraints:
                     primaryKey: true
                     nullable: false
               - column:
                   name: saga_id
-                  type: VARCHAR(100)
+                  type: UUID
                   constraints:
                     nullable: false
               - column:

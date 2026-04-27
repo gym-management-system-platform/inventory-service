@@ -9,7 +9,7 @@ import java.time.Instant;
 import java.util.UUID;
 
 /**
- * Резервация по saga (для компенсирующей транзакции — знаем, что освобождать).
+ * Резервация по saga
  */
 @Table("inventory_reservation")
 @Getter
@@ -24,7 +24,7 @@ public class InventoryReservationEntity {
     private UUID id;
 
     @Column("saga_id")
-    private String sagaId;
+    private UUID sagaId;
 
     @Column("product_id")
     private UUID productId;

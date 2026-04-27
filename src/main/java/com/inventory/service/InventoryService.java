@@ -4,6 +4,8 @@ package com.inventory.service;
 import com.inventory.event.order.OrderCreatedEvent;
 import reactor.core.publisher.Mono;
 
+import java.util.UUID;
+
 
 public interface InventoryService {
 
@@ -15,5 +17,5 @@ public interface InventoryService {
     /**
      * Освобождение резерва (компенсация)
      */
-    Mono<Void> releaseBySagaId(String sagaId);
+    Mono<Void> releaseBySagaId(UUID sagaId);
 }

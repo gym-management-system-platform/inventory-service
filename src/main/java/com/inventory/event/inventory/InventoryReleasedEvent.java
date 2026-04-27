@@ -1,14 +1,16 @@
 package com.inventory.event.inventory;
 
-
 import lombok.Getter;
 import lombok.experimental.SuperBuilder;
+import lombok.extern.jackson.Jacksonized;
+
+import java.util.UUID;
 
 
+@Jacksonized
 @Getter
 @SuperBuilder
 public class InventoryReleasedEvent extends InventoryEvent {
-
-    private final String productId;
+    private final UUID productId;
     private final Integer quantity;
 }

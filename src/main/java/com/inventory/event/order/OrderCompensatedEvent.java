@@ -1,14 +1,13 @@
 package com.inventory.event.order;
 
+
 import com.inventory.event.base.BaseEvent;
 import lombok.Getter;
 import lombok.experimental.SuperBuilder;
+import lombok.extern.jackson.Jacksonized;
 
 
-/**
- * Входящее событие от order-service
- * Сигнал к компенсирующей транзакции — освободить резерв.
- */
+@Jacksonized
 @Getter
 @SuperBuilder
 public class OrderCompensatedEvent extends BaseEvent {

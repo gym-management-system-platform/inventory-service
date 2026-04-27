@@ -1,6 +1,6 @@
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '3.2.0'
+    id 'org.springframework.boot' version '3.2.7'
     id 'io.spring.dependency-management' version '1.1.7'
 }
 
@@ -31,6 +31,7 @@ dependencies {
 
     // Spring Boot Core
     implementation 'org.springframework.boot:spring-boot-starter'
+    implementation 'org.springframework.boot:spring-boot-starter-webflux'
     implementation 'org.springframework.boot:spring-boot-starter-validation'
 
     // Lombok
@@ -46,19 +47,30 @@ dependencies {
     // Documentation
     implementation "org.springdoc:springdoc-openapi-starter-webflux-ui:${openapiVersion}"
 
-    // Database
-    implementation 'org.liquibase:liquibase-core'
+    implementation ('org.liquibase:liquibase-core') {
+        exclude group: 'org.springframework.boot', module: 'spring-boot-starter-web'
+        exclude group: 'org.springframework.boot', module: 'spring-boot-starter-jdbc'
+        exclude group: 'org.springframework', module: 'spring-web'
+        exclude group: 'org.springframework', module: 'spring-webmvc'
+        exclude group: 'org.apache.tomcat', module: 'tomcat-jdbc'
+    }
     runtimeOnly 'org.postgresql:postgresql'
     implementation 'org.springframework.boot:spring-boot-starter-data-r2dbc'
     implementation 'org.postgresql:r2dbc-postgresql'
 
-    implementation 'org.springframework.kafka:spring-kafka'
+    implementation ('org.springframework.kafka:spring-kafka') {
+        exclude group: 'org.springframework.boot', module: 'spring-boot-starter-web'
+    }
     implementation 'io.projectreactor.kafka:reactor-kafka'
+    implementation project(':kafka-starter')
+    implementation project(':global-exception-starter')
 
     implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
 
     // Logging
-    implementation "mydev.logging:logging-spring-boot-starter:${loggingVersion}"
+    implementation ("mydev.logging:logging-spring-boot-starter:${loggingVersion}") {
+        exclude group: 'org.springframework.boot', module: 'spring-boot-starter-web'
+    }
 
 }
 

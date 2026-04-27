@@ -1,7 +1,7 @@
 databaseChangeLog:
   - changeSet:
-      id: 004-11022026-v1-create-inventory-outbox-table
-      author: inventory-service
+      id: 003-11022026-v1-create-inventory-outbox-table
+      author: GrigoryevAO
       changes:
         - createTable:
             tableName: inventory_outbox_event
@@ -20,7 +20,7 @@ databaseChangeLog:
                     nullable: false
               - column:
                   name: aggregate_id
-                  type: VARCHAR(100)
+                  type: UUID
                   constraints:
                     nullable: false
               - column:
@@ -35,7 +35,7 @@ databaseChangeLog:
                     nullable: false
               - column:
                   name: saga_id
-                  type: VARCHAR(100)
+                  type: UUID
               - column:
                   name: created_at
                   type: TIMESTAMP WITH TIME ZONE

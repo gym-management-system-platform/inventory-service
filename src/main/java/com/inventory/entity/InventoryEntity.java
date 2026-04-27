@@ -8,7 +8,7 @@ import java.time.Instant;
 import java.util.UUID;
 
 /**
- * Сущность инвентаря. При переносе в микросервис inventory-service оставить как есть.
+ * Сущность инвентаря
  */
 @Table("inventory")
 @Getter

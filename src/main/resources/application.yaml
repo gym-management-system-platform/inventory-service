@@ -1,4 +1,7 @@
 spring:
+  main:
+    web-application-type: reactive
+
   application:
     name: inventory-service
 
@@ -52,16 +55,17 @@ logging:
     org.springframework.data.r2dbc: ${LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_DATA_R2DBC:DEBUG}
     io.r2dbc.postgresql.QUERY: ${LOGGING_LEVEL_IO_R2DBC_POSTGRESQL_QUERY:DEBUG}
     org.apache.kafka: ${LOGGING_LEVEL_ORG_APACHE_KAFKA:OFF}
-    org.springframework.kafka: ${LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_KAFKA:OFF}
+    org.springframework.kafka: ${LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_KAFKA:INFO}
     reactor.kafka: ${LOGGING_LEVEL_REACTOR_KAFKA:OFF}
 
 # Kafka Configuration
+# UI вроде http://localhost:9080 обычно смотрит на брокер :9092; 9391–9393 — альтернативный локальный кластер.
 app:
   kafka:
-    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9391,localhost:9392,localhost:9393}
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092,localhost:9391,localhost:9392,localhost:9393}
 
     deserializer:
-      trusted-packages: ${KAFKA_TRUSTED_PACKAGES:*}
+      trusted-packages: "${KAFKA_TRUSTED_PACKAGES:*}"
       use-type-info-headers: ${KAFKA_USE_TYPE_INFO_HEADERS:false}
 
     consumer:

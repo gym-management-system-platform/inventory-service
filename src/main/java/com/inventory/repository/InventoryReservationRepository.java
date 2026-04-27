@@ -10,5 +10,5 @@ import java.util.UUID;
 @Repository
 public interface InventoryReservationRepository extends ReactiveCrudRepository<InventoryReservationEntity, UUID> {
 
-    Flux<InventoryReservationEntity> findBySagaId(String sagaId);
+    Flux<InventoryReservationEntity> findBySagaId(UUID sagaId);
 }

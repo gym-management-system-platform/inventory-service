@@ -27,7 +27,7 @@ public class OutboxEventEntity {
     private OutboxAggregateType aggregateType;
 
     @Column("aggregate_id")
-    private String aggregateId;
+    private UUID aggregateId;
 
     @Column("event_type")
     private OutboxEventType eventType;
@@ -36,7 +36,7 @@ public class OutboxEventEntity {
     private Json payload;
 
     @Column("saga_id")
-    private String sagaId;
+    private UUID sagaId;
 
     @Column("created_at")
     private Instant createdAt;

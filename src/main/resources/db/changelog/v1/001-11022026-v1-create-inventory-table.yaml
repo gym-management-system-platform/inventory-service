@@ -1,7 +1,7 @@
 databaseChangeLog:
   - changeSet:
       id: 001-11022026-v1-create-inventory-table
-      author: inventory-service
+      author: GrigoryevAO
       changes:
         - createTable:
             tableName: inventory
@@ -9,6 +9,7 @@ databaseChangeLog:
               - column:
                   name: product_id
                   type: UUID
+                  defaultValueComputed: gen_random_uuid()
                   constraints:
                     primaryKey: true
                     nullable: false
