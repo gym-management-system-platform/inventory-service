@@ -16,9 +16,11 @@ public class OrderCompensatedKafkaListener {
     private final InventoryOrderKafkaApplicationService inventoryOrderKafka;
 
     @KafkaListener(
-            topics = "${app.kafka.topics.order-compensated:order-compensated}",
-            groupId = "inventory-service-group",
-            containerFactory = "orderCompensatedKafkaListenerContainerFactory"
+            topics = "${app.kafka.listener.inventory-order-compensated.topic}",
+            groupId = "${app.kafka.listener.inventory-order-compensated.group-id}",
+            containerFactory = "${app.kafka.listener.inventory-order-compensated.container-factory}",
+            batch = "${app.kafka.listener.inventory-order-compensated.batch-mode}",
+            concurrency = "${app.kafka.listener.inventory-order-compensated.concurrency}"
     )
     public void handle(OrderCompensatedEvent event, Acknowledgment ack) {
         if (event == null) {

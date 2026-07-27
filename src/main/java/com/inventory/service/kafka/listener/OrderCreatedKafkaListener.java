@@ -16,9 +16,11 @@ public class OrderCreatedKafkaListener {
     private final InventoryOrderKafkaApplicationService inventoryOrderKafka;
 
     @KafkaListener(
-            topics = "${app.kafka.topics.order-created:order-created}",
-            groupId = "inventory-service-group",
-            containerFactory = "orderCreatedKafkaListenerContainerFactory"
+            topics = "${app.kafka.listener.order-created.topic}",
+            groupId = "${app.kafka.listener.order-created.group-id}",
+            containerFactory = "${app.kafka.listener.order-created.container-factory}",
+            batch = "${app.kafka.listener.order-created.batch-mode}",
+            concurrency = "${app.kafka.listener.order-created.concurrency}"
     )
     public void handle(OrderCreatedEvent event, Acknowledgment ack) {
         if (event == null) {
